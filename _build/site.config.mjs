@@ -6,9 +6,9 @@
 
 export const SITE = {
   name: "VELNORA",
-  // GANTI dengan domain asli Anda (tanpa garis miring di akhir).
+  // Alamat situs (tanpa garis miring di akhir). Saat ini GitHub Pages; ganti ke domain sendiri bila sudah ada.
   // Dipakai untuk canonical, Open Graph, sitemap.xml, dan robots.txt.
-  url: "https://velnora.com",
+  url: "https://imoamm.github.io/velnora",
   tagline: "Temukan Aroma Khas Anda",
   // Animasi pembuka (logo) pada kunjungan pertama di beranda, sekitar 2 detik.
   // Set false bila ingin skor kecepatan (LCP) yang lebih baik.

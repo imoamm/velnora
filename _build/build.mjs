@@ -68,6 +68,7 @@ const faqHTML = () => `<div class="border-t border-line">${FAQ.map(([q, a]) => `
   </details>`).join("")}</div>`;
 const faqLD = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
 
+const BASE_PATH = new URL(SITE.url).pathname.replace(/\/$/, "") + "/"; // "/velnora/" di GitHub Pages, "/" di domain sendiri
 const abs = (p) => `${SITE.url}/${p.replace(/^\//, "")}`;
 const NAV = [["Beranda", "index.html"], ["Belanja", "shop.html"], ["Brand", "brands.html"], ["Tentang", "about.html"]];
 const OG_IMAGE = abs("og-image.jpg");
@@ -543,8 +544,8 @@ const checkoutMain = `
 write("checkout.html", layout({ file: "checkout.html", noindex: true, scripts: ["checkout.js"], title: "Checkout | VELNORA", description: "Selesaikan pesanan Anda di VELNORA.", main: checkoutMain }));
 
 write("404.html", layout({
-  base: "/", file: "404.html", noindex: true, title: "Halaman Tidak Ditemukan | VELNORA", description: "Halaman yang Anda cari tidak ditemukan.",
-  main: `<div class="wrap py-32 text-center"><p class="text-xs uppercase tracking-[.3em] text-accent">Error 404</p><h1 class="mt-3 font-serif text-5xl md:text-6xl">Halaman tidak ditemukan</h1><p class="mx-auto mt-4 max-w-md text-mute">Tautan yang Anda buka mungkin sudah berubah atau tidak tersedia lagi.</p><div class="mt-8 flex flex-wrap justify-center gap-3">${btn({ href: "/index.html", label: "Ke Beranda" })}${btn({ href: "/shop.html", label: "Lihat Koleksi", variant: "ghost" })}</div></div>`,
+  base: BASE_PATH, file: "404.html", noindex: true, title: "Halaman Tidak Ditemukan | VELNORA", description: "Halaman yang Anda cari tidak ditemukan.",
+  main: `<div class="wrap py-32 text-center"><p class="text-xs uppercase tracking-[.3em] text-accent">Error 404</p><h1 class="mt-3 font-serif text-5xl md:text-6xl">Halaman tidak ditemukan</h1><p class="mx-auto mt-4 max-w-md text-mute">Tautan yang Anda buka mungkin sudah berubah atau tidak tersedia lagi.</p><div class="mt-8 flex flex-wrap justify-center gap-3">${btn({ href: `${BASE_PATH}index.html`, label: "Ke Beranda" })}${btn({ href: `${BASE_PATH}shop.html`, label: "Lihat Koleksi", variant: "ghost" })}</div></div>`,
 }));
 
 // ── 12. sitemap.xml, robots.txt, favicon ─────────────────────────────────────
@@ -572,4 +573,4 @@ fs.mkdirSync(path.join(ROOT, "css"), { recursive: true });
 execSync("npx @tailwindcss/cli -i style.src.css -o ../css/style.css --minify", { cwd: here, stdio: "inherit" });
 
 console.log(`\n✓ ${PRODUCTS.length} halaman produk + ${pages.length - PRODUCTS.length} halaman utama, sitemap.xml, robots.txt, css/style.css`);
-if (SITE.url === "https://velnora.com") console.log("ℹ  Ingat: ganti SITE.url di site.config.mjs dengan domain asli sebelum publikasi.");
+if (SITE.url.includes("github.io")) console.log("ℹ  SITE.url masih github.io. Bila pakai domain sendiri, ganti di site.config.mjs lalu build ulang.");

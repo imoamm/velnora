@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://velnora.com/sitemap.xml
+Sitemap: https://imoamm.github.io/velnora/sitemap.xml
